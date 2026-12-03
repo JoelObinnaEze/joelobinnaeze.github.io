@@ -13,7 +13,7 @@ Push the site to `main` of `joelobinnaeze.github.io` for the user site, or use a
 ## Media credits
 
 - Joel Obinna-Eze, Rasterion. `assets/pong-hardware.jpg`, `assets/pong-demo.mp4`, and `assets/rp2040-tang-nano-wiring.jpg` are the original files in [Rasterion’s media directory](https://github.com/JoelObinnaEze/rasterion/tree/main/media).
-- The portfolio’s share thumbnail (`assets/portfolio-linkedin.png`) was composed in ImageGen using Joel’s Rasterion bench photo.
+- The portfolio’s share thumbnail (`assets/portfolio-circuit.png`) is an original circuit-board illustration generated with ImageGen.
 - Joel Obinna-Eze, SiliconLM. `assets/respecialization.mp4` and the three `respecialization*.png` stills come from the [original V2 capture](https://github.com/JoelObinnaEze/siliconlm/blob/main/results/v2/respecialization.gif).
 - The LinkForge and SOAR diagrams summarize the supplied design and harness descriptions in HTML and CSS.
 - Geist by Vercel is provided under the [SIL Open Font License](assets/geist-OFL.txt).
