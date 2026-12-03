@@ -361,6 +361,6 @@ figcaption { color: var(--muted); font: .875rem/1.5 var(--mono); }
 
 @media (max-width: 26rem) {
   .header-inner { row-gap: .125rem; }
-  .site-header nav { width: 100%; }
+  .site-header nav { width: 100%; flex-wrap: wrap; gap: 0 .875rem; }
   .metrics { grid-template-columns: 1fr; }
 }
