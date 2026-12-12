@@ -17,6 +17,8 @@
   <title>Joel Obinna-Eze · FPGA &amp; Embedded Firmware</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css?v=5">
+  <link rel="stylesheet" href="assets/skills.css">
+  <script type="module" src="assets/skills.js"></script>
   <script defer src="assets/contact.js"></script>
   <script defer src="assets/board.js?v=3"></script>
   <script type="module" src="assets/rasterion.js"></script>
@@ -162,19 +164,19 @@
         </figure>
       </article>
       <div class="experience-list">
-        <article class="experience-row">
+        <article class="experience-row" id="seasonal-impact">
           <div><h3>Seasonal Impact Contracting</h3><p>Operations Technology Intern</p><p class="spec">May–Aug 2026</p></div>
           <p>Integrated GPS, runtime, and on/off telemetry for field machinery. Traced motor phase loss to a burnt contactor under electrician supervision.</p>
         </article>
-        <article class="experience-row">
+        <article class="experience-row" id="aradel">
           <div><h3>Aradel Holdings</h3><p>Instrument Engineer Intern</p><p class="spec">Oct 2025–Jan 2026</p></div>
           <p>Built a Python workflow that automated over 90% of manual data entry and validated 13,464 asset records for SAP import.</p>
         </article>
-        <article class="experience-row">
+        <article class="experience-row" id="jl13">
           <div><h3>JL13 Concepts</h3><p>Software Engineer Intern</p><p class="spec">Jul–Sep 2025</p></div>
           <p>Resolved 10+ production issues on MyAreaa using Prometheus, AWS, and SQL to diagnose application faults.</p>
         </article>
-        <article class="experience-row">
+        <article class="experience-row" id="nsbe">
           <div><h3>NSBE UCalgary</h3><p>Technical Coordinator</p></div>
           <p>Support the chapter’s technical work and help build chapter tools with React, TypeScript, and Firebase.</p>
         </article>
@@ -182,7 +184,29 @@
     </section>
 
     <section class="home-section" id="skills" aria-labelledby="skills-title">
-      <h2 class="section-title" id="skills-title">Skills</h2>
+      <div class="skills-heading">
+        <h2 class="section-title" id="skills-title">Skills</h2>
+        <div class="switch skill-views" role="group" aria-label="Skills view" hidden>
+          <button type="button" aria-pressed="true" aria-controls="skill-tree">Skill tree</button>
+          <button type="button" aria-pressed="false" aria-controls="skill-index">All skills</button>
+        </div>
+      </div>
+      <div id="skill-tree" class="diagram" hidden>
+        <svg class="skill-traces" width="100%" height="100%" aria-hidden="true"></svg>
+        <div class="skill-column">
+          <h3 id="branch-title">Branch</h3>
+          <div class="branches" role="group" aria-labelledby="branch-title"></div>
+        </div>
+        <div class="skill-column">
+          <h3 id="node-title">Skill</h3>
+          <div class="skill-nodes" role="group" aria-labelledby="node-title"></div>
+        </div>
+        <div class="skill-column skill-work">
+          <h3 id="work-title">Where I used it</h3>
+          <div class="skill-detail" aria-live="polite" aria-atomic="true"></div>
+        </div>
+      </div>
+      <div id="skill-index" hidden></div>
       <div class="skill-grid">
         <article><h3>Digital Design &amp; FPGA</h3><p>SystemVerilog, RTL verification, clock-domain crossing, SDRAM, timing closure</p><a class="text-link" href="projects/rasterion/index.html#memory-scanout">How Rasterion fixed display underflow</a></article>
         <article><h3>Embedded Firmware</h3><p>C/C++, bare-metal firmware, STM32H7, RP2040, SPI, UART</p><a class="text-link" href="experience/soar/index.html#firmware">Flight control firmware on STM32H7</a></article>

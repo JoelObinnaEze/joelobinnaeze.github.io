@@ -33,7 +33,7 @@
     <div class="case-sections">
       <section id="specialization">
         <h2>V2 model specialization</h2>
-        <p>I exported the trained weights and generated specialized SystemVerilog from them. Fixing coefficients during synthesis turns selected projection arithmetic into constant operations. In the complete hardwired D32 model, the resulting circuit performs inference with zero runtime reads of learned parameters. A new checkpoint requires a new bitstream because the learned coefficients are part of the implemented logic.</p>
+        <p>I trained the model in PyTorch, exported its weights, and generated specialized SystemVerilog from them. Fixing coefficients during synthesis turns selected projection arithmetic into constant operations. In the complete hardwired D32 model, the resulting circuit performs inference with zero runtime reads of learned parameters. A new checkpoint requires a new bitstream because the learned coefficients are part of the implemented logic.</p>
         <p>The two serial responses show that changing the trained checkpoint changes the behavior of the physical FPGA for the same prompt.</p>
         <p><a class="text-link" href="https://github.com/JoelObinnaEze/siliconlm/blob/main/docs/specialization.md">Specialization design and evidence</a></p>
       </section>
