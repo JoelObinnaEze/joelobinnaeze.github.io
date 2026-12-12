@@ -1,8 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="384" height="288" viewBox="0 0 384 288">
   <g fill="none" stroke="#b8a3ff" stroke-opacity=".78" stroke-width="1.3">
-    <path d="M25 49h72l48 48h48l48-48h96M49 97h48l24 24h48"/>
-    <path d="M361 97h-72l-48 48h-48l-48 48H73l-48 48M337 121h-24l-48 48h-48l-48 48H97"/>
-    <path d="M241 265v-48l24-24h48l48 48M289 217h12l24 24"/>
+    <path d="M25 49h72l48 48h48l48-48h96"/>
+    <path d="M49 97h48l24 24h48"/>
+    <path d="M361 97h-72l-48 48h-48l-48 48H73l-48 48"/>
+    <path d="M337 121h-24l-48 48h-48l-48 48H97"/>
+    <path d="M241 265v-48l24-24h48l48 48"/>
+    <path d="M289 217h12l24 24"/>
     <circle cx="25" cy="49" r="3"/>
     <circle cx="241" cy="265" r="3"/>
     <circle cx="361" cy="97" r="3"/>

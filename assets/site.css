@@ -41,7 +41,7 @@ body::before, .board-light {
   z-index: -1;
   pointer-events: none;
   background:
-    url("traces.svg?v=2") 0 0 / 384px 288px,
+    url("traces.svg?v=3") 0 0 / 384px 288px,
     radial-gradient(circle at 1px 1px, var(--accent) 1px, transparent 1.25px) 0 0 / 24px 24px;
 }
 body::before {
@@ -55,7 +55,17 @@ body::before {
   mask-image: radial-gradient(circle 13rem at var(--x) var(--y), #000 5%, #0007 45%, transparent);
   transition: opacity .5s ease-out;
 }
-.board-light.lit { opacity: .92; transition-duration: .08s; }
+.board-light.lit { opacity: .58; transition-duration: .08s; }
+.signal {
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  fill: none;
+  stroke: #eee6ff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 3px #ad85ff) drop-shadow(0 0 7px #8755ff);
+}
 @media (prefers-reduced-motion: no-preference) {
   .board-light:not(.engaged) {
     --y: 19rem;
@@ -68,7 +78,7 @@ body::before {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .board-light { display: none; }
+  .board-light, .signal { display: none; }
 }
 a { color: var(--accent); text-underline-offset: .24em; }
 a:hover { color: var(--text); }
