@@ -258,6 +258,30 @@ nav a:hover, .brand:hover { color: var(--accent); }
 figcaption { color: var(--muted); font: .875rem/1.5 var(--mono); }
 .feature figcaption { padding-top: .875rem; min-height: 3.5rem; }
 
+.feature + .feature { margin-top: 2.5rem; }
+#rtl-detective .feature-copy { align-self: center; padding-top: clamp(1.5rem, 3vw, 2.5rem); }
+.read-trace {
+  container-type: inline-size;
+  overflow: clip;
+  border: 1px solid var(--line);
+  border-radius: .625rem;
+  background: var(--canvas);
+}
+.read-trace table { width: 100%; border-collapse: collapse; font: .9375rem/1.5 var(--mono); text-align: right; }
+.read-trace th, .read-trace td { padding: .75rem 1rem; border-bottom: 1px solid var(--line); }
+.read-trace th { font: 500 .9375rem/1.4 Geist, system-ui, sans-serif; }
+.read-trace th:first-child { text-align: left; }
+.read-trace thead, .read-trace th span { color: var(--muted); }
+.read-trace th span { display: inline-block; width: 10ch; font: .875rem/1.5 var(--mono); }
+.first-mismatch { background: #29213b; }
+.first-mismatch th span, .first-mismatch td:last-child { color: var(--accent); font-weight: 700; }
+.read-trace figcaption { padding: .875rem 1rem; background: #101013; }
+@container (max-width: 32rem) {
+  .read-trace th span { display: block; width: auto; }
+  .read-trace th, .read-trace td { padding: .625rem min(2.5cqi, .5rem); }
+  .read-trace table, .read-trace th, .read-trace th span { font-size: clamp(.75rem, 3.6cqi, .875rem); }
+}
+
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; margin-top: 3rem; }
 .project-card { display: flex; flex-direction: column; }
 .project-visual {

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="description" content="How I used RTL Investigator to trace a two-pixel shift in Rasterion, reduce a failing arbiter test, and replay a formal counterexample in Verilator.">
+  <title>RTL Investigator · Joel Obinna-Eze</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/site.css?v=5">
+  <script defer src="../../assets/board.js?v=3"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="../../index.html" class="brand"><span aria-hidden="true" class="mark"></span>Joel Obinna-Eze</a>
+      <nav aria-label="Main"><a href="../../index.html#projects">Projects</a><a href="../../index.html#experience">Experience</a><a href="../../index.html#skills">Skills</a><a href="../../index.html#contact">Contact</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <header class="case-hero">
+      <a class="breadcrumb" href="../../index.html#projects">Projects</a>
+      <h1>RTL Investigator</h1>
+      <p class="lead">I built a Python tool that compares each transaction in a Verilator simulation with a reference model. It trims the test down to the inputs that reproduce the bug, then replays them against a proposed fix.</p>
+      <p class="spec">SystemVerilog · Python · Verilator · UVM · Formal verification</p>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/JoelObinnaEze/rtl-detective">View rtl-detective on GitHub</a>
+        <a class="button" href="https://youtu.be/XPPq5EEomiE">Watch RTL Detective demo (2:26)</a>
+      </div>
+    </header>
+    <div class="case-sections">
+      <section id="read-path">
+        <h2>Why were the pixels two positions off?</h2>
+        <p>I injected a fault into a test copy of <a href="../rasterion/index.html">Rasterion</a>. The first pair of pixels entering the display FIFO had shifted by two positions. Both runs requested pixel 100, and the arbiter passed that address through correctly.</p>
+        <p>The first difference appeared at <strong>cycle 6</strong>. The SDRAM adapter requested word 51 instead of 50. Each word holds two RGB565 pixels, so that single extra word explained the shift at cycle 10.</p>
+        <dl class="metrics">
+          <div><dt>First incorrect read</dt><dd>Cycle 6</dd></div>
+          <div><dt>First incorrect FIFO write</dt><dd>Cycle 10</dd></div>
+          <div><dt>Matching cycles per run</dt><dd>38 / 38</dd></div>
+        </dl>
+        <p>I recorded both runs on a Tang Nano 20K. Each capture matched its own Verilator simulation across all 38 sampled cycles. I used a synthesized memory controller model, so the test covered the path through the FIFO write and left physical SDRAM and display output untested.</p>
+        <p><a class="text-link" href="https://github.com/JoelObinnaEze/rtl-detective/blob/main/docs/BOARD.md">Inspect the FPGA captures</a></p>
+      </section>
+      <section id="reduction">
+        <h2>Reducing a failure from 14 cycles to 3</h2>
+        <p>In a separate arbiter test, I changed <code>&lt;</code> to <code>&lt;=</code>. With four entries in the read FIFO and both clients waiting, scanout won a grant that should have gone to the renderer.</p>
+        <p>RTL Investigator removed inputs until only <strong>two resets and one disputed grant</strong> remained. I could then replay that three-cycle test against a fix. A separate UVM scoreboard caught the same wrong grant in the original test.</p>
+      </section>
+      <section id="formal">
+        <h2>A bug the directed test missed</h2>
+        <p>One test patch bypassed the limit on consecutive writes when the FIFO level reached 65,535. It passed the 14-cycle test because the inputs stayed near the threshold of four.</p>
+        <p>A formal check found a sequence where scanout waited too long. I replayed it in Verilator and reproduced the wrong grant in <strong>four cycles</strong>. The original arbiter passed all four formal properties under the same assumptions.</p>
+        <p><a class="text-link" href="https://github.com/JoelObinnaEze/rtl-detective/blob/main/docs/FORMAL.md#measured-independent-rejection">See the patch and counterexample</a></p>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="text-link" href="../../index.html#projects">All projects</a>
+      <nav aria-label="Profiles"><a href="https://github.com/JoelObinnaEze">GitHub</a><a href="https://www.linkedin.com/in/joel-obinna-eze/">LinkedIn</a></nav>
+    </div>
+  </footer>
+</body>
+</html>
