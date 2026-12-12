@@ -16,7 +16,8 @@
   <meta property="og:image:alt" content="Joel Obinna-Eze, FPGA and Embedded Systems, beside an illustrated chip with white and violet circuit traces.">
   <title>Joel Obinna-Eze · FPGA &amp; Embedded Firmware</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/site.css?v=3">
+  <link rel="stylesheet" href="assets/site.css?v=4">
+  <script defer src="assets/contact.js"></script>
   <script defer src="assets/board.js?v=3"></script>
   <script type="module" src="assets/rasterion.js"></script>
 </head>
@@ -166,7 +167,22 @@
     </section>
     <section class="home-section" id="contact" aria-labelledby="contact-title">
       <h2 class="section-title" id="contact-title">Contact me</h2>
-      <a class="email" href="mailto:joelobinnaeze@gmail.com">joelobinnaeze@gmail.com</a>
+      <div class="contact-line">
+        <a class="email" href="mailto:joelobinnaeze@gmail.com">
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24">
+            <rect x="2" y="4" width="20" height="16" rx="3"/>
+            <path d="m3 6 9 7 9-7"/>
+          </svg>
+          <span>joelobinnaeze@gmail.com</span>
+        </a>
+        <button class="copy-email" type="button" aria-label="Copy email address" title="Copy email address" hidden>
+          <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24">
+            <rect x="8" y="8" width="13" height="13" rx="2"/>
+            <path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/>
+          </svg>
+        </button>
+        <span class="copy-status" role="status"></span>
+      </div>
     </section>
   </main>
   <footer class="site-footer">

@@ -388,8 +388,49 @@ figcaption { color: var(--muted); font: .875rem/1.5 var(--mono); }
 .metrics dt { color: var(--muted); font-size: .875rem; }
 .metrics dd { color: var(--text); font: 600 clamp(.9375rem, 2.3vw, 1.25rem)/1.4 var(--mono); margin-top: .25rem; }
 
-.email { font-size: clamp(1.125rem, 4.7vw, 3rem); letter-spacing: -.03em; text-decoration: none; }
-.email:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.contact-line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: .5rem;
+  border: 1px solid var(--strong-line);
+  border-radius: .75rem;
+  background: var(--surface);
+}
+.contact-line svg { fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round; }
+.email {
+  display: flex;
+  align-items: center;
+  gap: clamp(.5rem, 1.5vw, 1rem);
+  min-width: 0;
+  padding: .5rem clamp(.375rem, 1.8vw, 1.5rem);
+  color: var(--text);
+  font-size: clamp(1rem, 4.4vw, 1.75rem);
+  letter-spacing: -.015em;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+.email svg { flex: none; color: var(--accent); width: 1.1em; height: 1.1em; }
+.email:hover { color: var(--accent); }
+.copy-email {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: .45rem;
+  background: #292337;
+  color: var(--accent);
+  cursor: pointer;
+}
+.copy-email:hover { color: var(--canvas); background: var(--accent); }
+.copy-status { position: absolute; top: calc(100% + .5rem); right: 0; color: var(--accent); font-size: .875rem; }
+@media (max-width: 22rem) {
+  .email svg { display: none; }
+}
 @media (max-width: 60rem) {
   :root { --gutter: 2rem; }
   .feature { grid-template-columns: 43% minmax(0, 1fr); }
