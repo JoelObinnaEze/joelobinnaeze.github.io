@@ -26,30 +26,47 @@
 [hidden] { display: none !important; }
 body {
   margin: 0;
-  background: radial-gradient(ellipse 38rem 27rem at 75% 18rem, #b8a3ff10, transparent);
+  background: radial-gradient(ellipse 38rem 27rem at 75% 18rem, #9167ff21, transparent);
 }
 
+@property --x {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
 /* Keep both layers on the same grid as the light moves. */
 body::before, .board-light {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(circle at 1px 1px, var(--accent) 1px, transparent 1.25px) 0 0 / 24px 24px;
+  background:
+    url("traces.svg?v=2") 0 0 / 384px 288px,
+    radial-gradient(circle at 1px 1px, var(--accent) 1px, transparent 1.25px) 0 0 / 24px 24px;
 }
 body::before {
   content: "";
-  opacity: .13;
-  mask-image: linear-gradient(110deg, #000 0%, #0003 32%, #000 82%);
+  opacity: .22;
+  mask-image: linear-gradient(110deg, #000 0%, #0004 28%, #000 78%);
 }
 .board-light {
   opacity: 0;
-  background-image: url("traces.svg"), radial-gradient(circle at 1px 1px, var(--accent) 1px, transparent 1.25px);
-  background-size: 384px 288px, 24px 24px;
-  mask-image: radial-gradient(circle 14rem at var(--x) var(--y), #000, transparent);
+  background-color: #8354fa2b;
+  mask-image: radial-gradient(circle 13rem at var(--x) var(--y), #000 5%, #0007 45%, transparent);
   transition: opacity .5s ease-out;
 }
-.board-light.lit { opacity: .46; transition-duration: .15s; }
+.board-light.lit { opacity: .92; transition-duration: .08s; }
+@media (prefers-reduced-motion: no-preference) {
+  .board-light:not(.engaged) {
+    --y: 19rem;
+    animation: scan-board 2.4s ease-in-out;
+  }
+  @keyframes scan-board {
+    0% { --x: 45%; opacity: 0; }
+    40% { opacity: .8; }
+    100% { --x: 95%; opacity: 0; }
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .board-light { display: none; }
 }
@@ -178,7 +195,7 @@ nav a:hover, .brand:hover { color: var(--accent); }
 }
 .section-title::after { content: ""; height: 1px; flex: 1; background: var(--line); }
 .feature, .soar-feature, .skill-grid {
-  background: var(--surface);
+  background: #151518de;
   border: 1px solid var(--line);
   border-radius: .75rem;
   overflow: clip;

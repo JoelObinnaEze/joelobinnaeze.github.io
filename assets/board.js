@@ -8,7 +8,7 @@ function illuminate(event) {
   if (reducedMotion.matches) return;
   light.style.setProperty('--x', event.clientX + 'px');
   light.style.setProperty('--y', event.clientY + 'px');
-  light.classList.add('lit');
+  light.classList.add('engaged', 'lit');
 }
 
 function dim() {
