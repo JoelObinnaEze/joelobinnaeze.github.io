@@ -24,7 +24,35 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse 38rem 27rem at 75% 18rem, #b8a3ff10, transparent);
+}
+
+/* Keep both layers on the same grid as the light moves. */
+body::before, .board-light {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle at 1px 1px, var(--accent) 1px, transparent 1.25px) 0 0 / 24px 24px;
+}
+body::before {
+  content: "";
+  opacity: .13;
+  mask-image: linear-gradient(110deg, #000 0%, #0003 32%, #000 82%);
+}
+.board-light {
+  opacity: 0;
+  background-image: url("traces.svg"), radial-gradient(circle at 1px 1px, var(--accent) 1px, transparent 1.25px);
+  background-size: 384px 288px, 24px 24px;
+  mask-image: radial-gradient(circle 14rem at var(--x) var(--y), #000, transparent);
+  transition: opacity .5s ease-out;
+}
+.board-light.lit { opacity: .46; transition-duration: .15s; }
+@media (prefers-reduced-motion: reduce) {
+  .board-light { display: none; }
+}
 a { color: var(--accent); text-underline-offset: .24em; }
 a:hover { color: var(--text); }
 button { font: inherit; }
