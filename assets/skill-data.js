@@ -12,6 +12,7 @@ export const work = {
   graphics: section(rasterion, 'signal-heading'),
   scanout: section(rasterion, 'memory-scanout'),
   timing: section(rasterion, 'verification'),
+  rasterionV1: section(rasterion, 'v1-baseline'),
   trace: section(investigator, 'read-path'),
   arbiter: section(investigator, 'reduction'),
   formal: section(investigator, 'formal'),
@@ -36,7 +37,7 @@ export const branches = [
     icon: 'M5 5h14v14H5z M9 9h6v6H9z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3',
     skills: {
       'SystemVerilog': {
-        graphics: 'Built the FPGA pipeline that turns SPI commands into rectangles on a 640 × 480 display.',
+        graphics: 'Built a tile-based triangle renderer that depth-tests pixels and drives a 640 × 480 display.',
         model: 'Generated RTL from trained weights so the FPGA could run inference without fetching them from memory.',
         arbiter: 'Tested how a one-character change in an arbiter altered which client got memory access.',
       },
@@ -52,13 +53,13 @@ export const branches = [
         arbiter: 'Reduced a failing arbitration test from 14 cycles to three while preserving the incorrect grant.',
       },
       'Timing closure': {
-        timing: 'Met the 161.996 MHz controller constraint with 0.061 ns of worst-case setup slack.',
+        timing: 'Met the 161.996 MHz controller and 80.998 MHz render constraints with zero reported setup and hold violations.',
       },
       'RISC-V integration': {
         soc: 'I’m connecting an Ibex RV32 core to the peripherals that configure and measure a wireline link.',
       },
       'Video output': {
-        graphics: 'Fed RGB565 pixels through the display timing logic and TMDS encoder for a 640 × 480 Pong demo.',
+        graphics: 'Drove a 640 × 480 monitor with RGB565 pixels from the FPGA’s SDRAM framebuffer.',
       },
     },
   },
@@ -67,7 +68,7 @@ export const branches = [
     icon: 'M2 13h5l3-9 4 16 3-9h5',
     skills: {
       'C/C++': {
-        graphics: 'Wrote the RP2040 firmware that sends Pong drawing commands to the FPGA.',
+        graphics: 'Wrote Pico H firmware that projects meshes and submits triangles over SPI.',
         soc: 'I’m writing bare-metal firmware to configure link tests and read back their results.',
       },
       'Bare-metal firmware': {
@@ -77,10 +78,10 @@ export const branches = [
         firmware: 'Added interrupt-driven radio support and fixed the startup order for the thermocouple and external flash.',
       },
       'RP2040': {
-        graphics: 'Ran the Pong game logic on the microcontroller and sent drawing commands to a Tang Nano 20K.',
+        graphics: 'Used the Pico H to rotate and project 3D meshes before sending them to the Tang Nano 20K.',
       },
       'SPI': {
-        graphics: 'Protected commands with a CRC and used a READY signal to keep the host from overrunning the FPGA.',
+        graphics: 'Sent triangle commands from the Pico H to the FPGA over 1 MHz SPI.',
       },
       'UART': {
         firmware: 'Added interrupt-driven UART7 support for the flight board radio.',
@@ -110,7 +111,7 @@ export const branches = [
         formal: 'Checked four arbiter properties and found a sequence where scanout waited too long for service.',
       },
       'RTL testbenches': {
-        timing: 'Used 20 self-checking SystemVerilog testbenches alongside host tests and an on-board memory test.',
+        timing: 'Used 22 self-checking SystemVerilog testbenches, two host C tests, and Python reference checks.',
         soc: 'I’m verifying the RTL that connects the processor to the wireline test peripherals.',
       },
       'RTL equivalence': {
@@ -132,10 +133,10 @@ export const branches = [
     skills: {
       'Board bring-up': {
         firmware: 'Corrected peripheral initialization on the Rev2 flight control board.',
-        timing: 'Programmed a Tang Nano 20K and checked its external memory using the board’s built-in test.',
+        rasterionV1: 'Programmed a Tang Nano 20K and checked its SDRAM using the board’s built-in memory test.',
       },
       'JTAG': {
-        timing: 'Programmed the FPGA through the Tang Nano 20K’s onboard JTAG interface.',
+        rasterionV1: 'Programmed the FPGA through the Tang Nano 20K’s onboard JTAG interface.',
       },
       'Altium': {
         review: 'I use Altium for schematic review during board bring-up.',

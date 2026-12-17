@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0b0d">
-  <meta name="description" content="How Joel Obinna-Eze built and verified a 2D FPGA graphics pipeline using a Tang Nano 20K, RP2040, and an SDRAM framebuffer.">
-  <title>Rasterion · Joel Obinna-Eze</title>
+  <meta name="description" content="Rasterion V2 is a tile-based SystemVerilog triangle renderer with a depth buffer, SDRAM scanout, and measured performance on a Tang Nano 20K.">
+  <title>Rasterion V2 · Joel Obinna-Eze</title>
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/site.css?v=3">
   <script defer src="../../assets/board.js?v=3"></script>
@@ -21,39 +21,51 @@
   <main id="main" class="wrap" tabindex="-1">
     <header class="case-hero">
       <a class="breadcrumb" href="../../index.html#projects">Projects</a>
-      <h1>Rasterion</h1>
-      <p class="lead">I built a 2D FPGA graphics pipeline and ran autonomous Pong on a Tang Nano 20K and RP2040.</p>
-      <p class="spec">640 × 480 · RGB565 · Tang Nano 20K + RP2040</p>
+      <h1>Rasterion V2</h1>
+      <p class="lead">I built a tile-based triangle renderer in SystemVerilog. A Pico H projects the meshes, and a Tang Nano 20K draws them, resolves which surfaces are visible, and drives a physical display.</p>
+      <p class="spec">640 × 480 RGB565 · Tang Nano 20K + Raspberry Pi Pico H</p>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/JoelObinnaEze/rasterion/releases/tag/v2.0.0">View v2.0.0 release</a>
+        <a class="button" href="https://github.com/JoelObinnaEze/rasterion/tree/v2.0.0">Browse source</a>
+      </div>
     </header>
     <figure class="case-figure">
-      <video controls playsinline preload="none" width="1280" height="720" poster="../../assets/pong-hardware.jpg" src="../../assets/pong-demo.mp4" aria-label="Autonomous Pong hardware demonstration"></video>
-      <figcaption>The RP2040 runs two Pong opponents. The FPGA draws the paddles and ball and sends 640 × 480 DVI-compatible video through the board’s HDMI connector.</figcaption>
+      <video controls playsinline preload="none" width="1280" height="720" poster="../../assets/rasterion-v2-poster.jpg" src="../../assets/rasterion-v2-demo.mp4" aria-label="Rasterion V2 triangle rendering hardware demonstration"></video>
+      <figcaption>The six-second clip shows two intersecting meshes rendered by an earlier V2 build. The measurements below come from the final release build.</figcaption>
     </figure>
     <div class="case-sections">
+      <section id="board-results">
+        <h2>Measured on hardware</h2>
+        <dl class="metrics">
+          <div><dt>Rotating meshes</dt><dd>59.9992 swaps/s</dd></div>
+          <div><dt>Quarter-screen color payload</dt><dd>75% lower</dd></div>
+          <div><dt>10-minute stress run</dt><dd>12,282 swaps</dd></div>
+        </dl>
+        <p>Selective writeback reached 59.9992 swaps/s on the rotating meshes, compared with 29.9994 swaps/s when I forced a full framebuffer write. On a fixed quarter-screen scene, committed color data dropped from <strong>614,400 to 153,600 bytes per frame</strong> with matching scanout CRCs.</p>
+        <p>The 600-second seeded stress test forced all 1,200 tiles to write each frame. It recorded zero display underflows, SPI errors, or memory errors.</p>
+        <p><a class="text-link" href="https://github.com/JoelObinnaEze/rasterion/blob/v2.0.0/docs/results/hardware/filtered/README.md">Board results and raw captures</a></p>
+      </section>
       <section aria-labelledby="signal-heading">
-        <h2 id="signal-heading">From firmware to display</h2>
-        <p>I wrote the RP2040 firmware, implemented the FPGA command and rendering pipeline, and validated it on the physical boards. The demo sends <code>CLEAR</code>, <code>DRAW_RECT</code>, and <code>PRESENT</code> commands over a CRC-protected SPI link with a READY signal for backpressure.</p>
-        <p>The FPGA rectangle renderer writes to an RGB565 double framebuffer in SDRAM. An asynchronous scanout FIFO delivers pixels from the memory domain to the display timing and TMDS encoder.</p>
-        <figure class="case-figure">
-          <img src="../../assets/rp2040-tang-nano-wiring.jpg" width="1600" height="1200" loading="lazy" alt="Six-wire harness connecting the RP2040 and Tang Nano 20K on the bench.">
-          <figcaption>RP2040-to-Tang Nano 20K wiring for SPI, READY, and common ground.</figcaption>
-        </figure>
+        <h2 id="signal-heading">From triangles to pixels</h2>
+        <p>The Pico H rotates and projects the meshes, then sends screen-space triangles over 1 MHz SPI. The FPGA evaluates fixed-point edges and depth in <strong>16 × 16 pixel tiles</strong>. A fragment replaces a stored pixel when it is closer to the viewer.</p>
+        <p>The FPGA writes packed RGB565 pixels to a double framebuffer in SDRAM and sends DVI-compatible video through the Tang Nano 20K’s HDMI connector.</p>
+        <p><a class="text-link" href="https://github.com/JoelObinnaEze/rasterion/blob/v2.0.0/docs/v2.md#datapath">Architecture and build guide</a></p>
       </section>
       <section id="memory-scanout">
-        <h2>Memory and scanout</h2>
-        <p>The display needs a steady stream of pixels while the renderer competes for SDRAM access. To correct underflow, I refilled the asynchronous FIFO with <strong>16-word SDRAM read bursts</strong> and gave scanout priority when the FIFO reached a low-water mark.</p>
-        <p>The FIFO crosses from the controller domain to the 25.2 MHz pixel domain. Renderer writes queue for service, and the presenter waits for committed writes before a vertical-blank buffer swap.</p>
+        <h2>Writing only the tiles that need it</h2>
+        <p>Each framebuffer tracks the tiles that held geometry the last time it was drawn. The renderer writes tiles occupied in the current frame or the previous contents of that buffer. This clears old geometry as the meshes move. A changed background triggers a full write.</p>
+        <p>An asynchronous FIFO passes renderer writes to the SDRAM controller. Scanout refills its FIFO with 16-word SDRAM reads and takes priority when the buffer runs low. The presenter waits for writes to commit before switching buffers at vertical blanking.</p>
       </section>
       <section id="verification">
         <h2>Timing and verification</h2>
-        <p>The final implementation met the <strong>161.996 MHz controller constraint</strong> with <strong>+0.061 ns worst setup slack</strong>.</p>
-        <dl class="metrics">
-          <div><dt>SystemVerilog testbenches</dt><dd>20</dd></div>
-          <div><dt>Host-side C tests</dt><dd>2</dd></div>
-          <div><dt>32-bit SDRAM words tested</dt><dd>2,097,152</dd></div>
-        </dl>
-        <p>I programmed the Tang Nano 20K over its onboard JTAG interface. I checked the design with self-checking RTL testbenches, host firmware tests, and the board’s built-in SDRAM test.</p>
-        <div class="actions"><a class="button" href="https://github.com/JoelObinnaEze/rasterion">Source and measured results</a></div>
+        <p>Gowin’s final route used <strong>5,866 LUTs and 27 block RAMs</strong> and reported zero setup and hold violations. The SDRAM controller ran at 161.996 MHz, with rendering and SPI on the 80.998 MHz clock.</p>
+        <p>I checked shared edges, clipping, depth ties, and backpressure with 22 self-checking SystemVerilog testbenches, two host C tests, and a Python reference model. On the board I compared scanout CRCs against the reference, including both mesh submission orders.</p>
+        <p><a class="text-link" href="https://github.com/JoelObinnaEze/rasterion/blob/v2.0.0/docs/results/v2-filtered-route.txt">Post-route timing report</a></p>
+      </section>
+      <section id="v1-baseline">
+        <h2>V1 baseline</h2>
+        <p>V1 established the SDRAM-backed video pipeline with autonomous Pong. An RP2040 drove the game and sent rectangle commands to the FPGA. I programmed the Tang Nano 20K over onboard JTAG and checked its SDRAM with the board’s built-in memory test.</p>
+        <p><a class="text-link" href="../../assets/pong-demo.mp4">Watch the original Pong demo</a></p>
       </section>
     </div>
   </main>

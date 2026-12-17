@@ -1,4 +1,4 @@
-import { branches, work } from './skill-data.js';
+import { branches, work } from './skill-data.js?v=2';
 
 const section = document.querySelector('#skills');
 const tree = section.querySelector('#skill-tree');
