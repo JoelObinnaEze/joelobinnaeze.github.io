@@ -135,6 +135,9 @@ export const branches = [
         firmware: 'Corrected peripheral initialization on the Rev2 flight control board.',
         rasterionV1: 'Programmed a Tang Nano 20K and checked its SDRAM using the board’s built-in memory test.',
       },
+      'Board development': {
+        soc: 'Supported Jonathan and Jacob with board development for LinkForge.',
+      },
       'JTAG': {
         rasterionV1: 'Programmed the FPGA through the Tang Nano 20K’s onboard JTAG interface.',
       },
@@ -160,6 +163,9 @@ export const branches = [
     name: 'AI acceleration',
     icon: 'M12 3 2 8l10 5 10-5z M2 12l10 5 10-5 M2 16l10 5 10-5',
     skills: {
+      'CUDA': {
+        soc: 'Supported Jonathan and Jacob with CUDA development for LinkForge.',
+      },
       'Fixed-point inference': {
         inference: 'Checked the FPGA’s fixed-point arithmetic against an integer model across nine architectures and settings.',
       },
