@@ -5,7 +5,9 @@ const arrows = projects.querySelector('.project-arrows');
 const position = projects.querySelector('.project-position');
 const announcement = projects.querySelector('.project-announcement');
 const panels = [...deck.querySelectorAll('article.feature')];
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let current = -1;
+let finishTurn;
 
 const tabs = panels.map((panel) => {
   const tab = document.createElement('button');
@@ -20,12 +22,44 @@ const tabs = panels.map((panel) => {
   return tab;
 });
 
+function animateTurn(previous, next, direction, startHeight) {
+  previous.classList.add('project-leaving');
+  previous.hidden = false;
+  previous.inert = true;
+  const endHeight = deck.getBoundingClientRect().height;
+  const timing = { duration: 300, easing: 'cubic-bezier(.35, 0, .25, 1)' };
+  const outgoing = previous.animate([
+    { transform: 'none', zIndex: 2 },
+    { transform: `translate(${-17 * direction}%, .4rem) scale(.97)`, zIndex: 2, offset: .44 },
+    { transform: `translate(${-17 * direction}%, .4rem) scale(.97)`, zIndex: 0, opacity: 1, offset: .45 },
+    { transform: `translate(${-5 * direction}%, 1rem) scale(.92)`, zIndex: 0, opacity: 0 },
+  ], timing);
+  const incoming = next.animate([
+    { transform: `translate(${15 * direction}%, 1rem) scale(.95)` },
+    { transform: `translate(${8 * direction}%, .35rem) scale(.98)`, offset: .45 },
+    { transform: 'none' },
+  ], timing);
+  const resize = deck.animate({ height: [`${startHeight}px`, `${endHeight}px`] }, timing);
+
+  finishTurn = () => {
+    outgoing.onfinish = null;
+    previous.hidden = true;
+    previous.inert = false;
+    previous.classList.remove('project-leaving');
+    [outgoing, incoming, resize].forEach(animation => animation.cancel());
+    finishTurn = undefined;
+  };
+  outgoing.onfinish = finishTurn;
+}
+
 function showProject(index, direction = 0, updateHash = false) {
   if (current === index) return;
+  finishTurn?.();
   const previous = panels[current];
   previous?.querySelectorAll('video').forEach(video => video.pause());
   const moveFocus = previous?.contains(document.activeElement);
-  deck.dataset.direction = direction > 0 ? 'next' : direction < 0 ? 'previous' : '';
+  const animate = previous && direction !== 0 && !reducedMotion.matches;
+  const startHeight = animate ? deck.getBoundingClientRect().height : 0;
   panels.forEach((panel, i) => {
     const selected = i === index;
     panel.hidden = !selected;
@@ -33,6 +67,7 @@ function showProject(index, direction = 0, updateHash = false) {
     tabs[i].setAttribute('aria-selected', selected);
   });
   current = index;
+  if (animate) animateTurn(previous, panels[index], direction, startHeight);
   position.textContent = `${index + 1} / ${panels.length}`;
   announcement.textContent = `${tabs[index].textContent}, project ${index + 1} of ${panels.length}`;
   if (moveFocus) tabs[index].focus({ preventScroll: true });
@@ -93,3 +128,4 @@ arrows.hidden = false;
 deck.classList.add('is-browsable');
 if (!revealLinkedProject()) showProject(0);
 window.addEventListener('hashchange', revealLinkedProject);
+reducedMotion.addEventListener('change', () => finishTurn?.());
