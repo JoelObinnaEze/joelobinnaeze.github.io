@@ -27,11 +27,12 @@ function animateTurn(previous, next, direction, startHeight) {
   previous.hidden = false;
   previous.inert = true;
   const endHeight = deck.getBoundingClientRect().height;
-  const timing = { duration: 300, easing: 'cubic-bezier(.35, 0, .25, 1)' };
+  const timing = { duration: 440, easing: 'cubic-bezier(.35, 0, .35, 1)' };
   const outgoing = previous.animate([
     { transform: 'none', zIndex: 2 },
     { transform: `translate(${-17 * direction}%, .4rem) scale(.97)`, zIndex: 2, offset: .44 },
     { transform: `translate(${-17 * direction}%, .4rem) scale(.97)`, zIndex: 0, opacity: 1, offset: .45 },
+    { opacity: 1, offset: .74 },
     { transform: `translate(${-5 * direction}%, 1rem) scale(.92)`, zIndex: 0, opacity: 0 },
   ], timing);
   const incoming = next.animate([
