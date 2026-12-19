@@ -42,8 +42,8 @@
       </section>
       <section id="bring-up">
         <h2>Repeatable link bring-up</h2>
-        <p>The firmware sequences initialization, selects an equalizer preset, and reads the PRBS checker through MMIO. Given a known test pattern and configuration, the bench can associate error counts with the selected preset and the current phase and voltage settings.</p>
-        <p>The margining controller is designed to step through the same set of sample points for each run, so the team can compare presets and identify where errors begin.</p>
+        <p>The design starts with the default equalizer preset. If the link fails a valid measurement, the firmware tries alternate presets and checks for recovery with PRBS15. It reads the bit-error counts through MMIO.</p>
+        <p>An independent phase and voltage sweep is the reference for the recovery verdict. The team plans to compare an on-board INT8 preset ranker against the ordered firmware sweep and run CUDA benchmarks offline.</p>
       </section>
       <section id="targets">
         <h2>Current design targets</h2>
