@@ -1,11 +1,3 @@
-const header = document.querySelector('.site-header');
-function updateHeaderTint() {
-  header.classList.toggle('is-scrolled', window.scrollY > 8);
-}
-updateHeaderTint();
-window.addEventListener('scroll', updateHeaderTint, { passive: true });
-window.addEventListener('pageshow', updateHeaderTint);
-
 const light = document.createElement('div');
 light.className = 'board-light';
 light.setAttribute('aria-hidden', 'true');
