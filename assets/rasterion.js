@@ -1,5 +1,5 @@
 const video = document.querySelector('.demo-video');
-const switcher = document.querySelector('.switch');
+const switcher = video.closest('.feature-media').querySelector('.switch');
 const tabs = [...switcher.querySelectorAll('[role="tab"]')];
 const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
 const poster = video.nextElementSibling;
