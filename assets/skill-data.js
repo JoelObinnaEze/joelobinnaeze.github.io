@@ -18,7 +18,9 @@ export const work = {
   formal: section(investigator, 'formal'),
   model: section(silicon, 'specialization'),
   inference: section(silicon, 'verification'),
-  throughput: section(silicon, 'v1-benchmark'),
+  siliconTradeoffs: section(silicon, 'inference-trade-offs'),
+  siliconTelemetry: section(silicon, 'telemetry-demo'),
+  siliconAsic: section(silicon, 'asic'),
   soc: section(link, 'contribution'),
   bench: section(link, 'bring-up'),
   firmware: section(soar, 'firmware'),
@@ -38,7 +40,7 @@ export const branches = [
     skills: {
       'SystemVerilog': {
         graphics: 'Built a tile-based triangle renderer that depth-tests pixels and drives a 640 × 480 display.',
-        model: 'Generated RTL from trained weights so the FPGA could run inference without fetching them from memory.',
+        model: 'Generated SystemVerilog for a width-64 transformer with its trained weights compiled into the FPGA logic.',
         arbiter: 'Tested how a one-character change in an arbiter altered which client got memory access.',
       },
       'Clock-domain crossing': {
@@ -85,7 +87,7 @@ export const branches = [
       },
       'UART': {
         firmware: 'Added interrupt-driven UART7 support for the flight board radio.',
-        model: 'Sent the same prompt to two FPGA bitstreams over UART and captured their different responses.',
+        siliconTelemetry: 'Sent an encoded four-reading sensor window over UART and captured the FPGA’s RISE reply.',
       },
       'MMIO': {
         bench: 'I’m using memory-mapped registers to configure the link and read the PRBS error count.',
@@ -115,7 +117,7 @@ export const branches = [
         soc: 'I’m verifying the RTL that connects the processor to the wireline test peripherals.',
       },
       'RTL equivalence': {
-        inference: 'Compared FPGA inference with an integer reference model. All 4,770 measured requests matched.',
+        inference: 'Matched the integer reference on all 80 diagnostic prompts and all 384 telemetry requests on the FPGA.',
       },
       'Regression testing': {
         arbiter: 'Reduced the arbiter failure to a repeatable three-cycle test for checking proposed fixes.',
@@ -167,22 +169,22 @@ export const branches = [
         soc: 'Supported collaborators with CUDA development for LinkForge.',
       },
       'Fixed-point inference': {
-        inference: 'Checked the FPGA’s fixed-point arithmetic against an integer model across nine architectures and settings.',
+        siliconTradeoffs: 'Halved the logical key/value cache payload with four-bit storage while preserving diagnostic accuracy.',
       },
       'PyTorch': {
-        model: 'Trained a byte-level transformer and exported its weights for hardware generation.',
+        model: 'Trained a width-64 transformer in PyTorch and exported its weights for hardware generation.',
       },
       'Model specialization': {
-        model: 'Embedded learned coefficients in the circuit. Two bitstreams answered the same prompt with SCAN and HOLD.',
+        model: 'Used rank-8 factors and fixed arithmetic to fit the diagnostic build in 11,717 packed LUT4 sites, with zero runtime reads of learned parameters.',
       },
       'Parallel datapaths': {
-        throughput: 'Widened the compute lanes, raising median core throughput from 113.5 to 172.2 generated tokens per second.',
+        siliconTradeoffs: 'Implemented a systolic prefill path that reduced core first-token latency by 4.0% on the representative diagnostic prompt.',
       },
       'ASIC physical design': {
-        inference: 'Checked three routed SKY130 projection kernels. All three passed design rule and layout-versus-schematic checks.',
+        siliconAsic: 'Checked three routed SKY130 projection kernels. All three passed design rule and layout-versus-schematic checks.',
       },
       'Benchmarking': {
-        throughput: 'Measured core throughput separately from UART throughput to isolate the cost of transferring results.',
+        siliconTradeoffs: 'Compared parallel and systolic builds on the board, measuring first-token latency and confirming that decode cycles stayed the same.',
       },
     },
   },
