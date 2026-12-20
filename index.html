@@ -16,7 +16,7 @@
   <meta property="og:image:alt" content="Joel Obinna-Eze, FPGA and Embedded Systems, beside an illustrated chip with white and violet circuit traces.">
   <title>Joel Obinna-Eze · FPGA &amp; Embedded Firmware</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/site.css?v=9">
+  <link rel="stylesheet" href="assets/site.css?v=11">
   <link rel="stylesheet" href="assets/skills.css">
   <script type="module" src="assets/skills.js?v=4"></script>
   <script defer src="assets/contact.js"></script>
@@ -127,21 +127,21 @@
       <article class="feature" id="siliconlm">
         <div class="feature-copy">
           <h3>SiliconLM</h3>
-          <p class="spec">Transformer inference · Tang Nano 20K</p>
-          <p>I compiled a trained byte-level transformer into FPGA logic with the weights built into the circuit. All 4,770 measured requests matched the integer reference.</p>
+          <p class="spec">Width-64 transformer · Tang Nano 20K</p>
+          <p>I compiled the trained weights into the FPGA logic, so the complete model runs inference without reading learned parameters from memory.</p>
           <a class="text-link" href="projects/siliconlm/index.html" aria-label="Read SiliconLM case study">Read case study</a>
         </div>
         <div class="feature-media">
           <figure class="project-visual silicon-results">
-            <div class="visual-bar"><span class="dot" aria-hidden="true"></span> Tang Nano 20K · UART results</div>
+            <div class="visual-bar"><span class="dot" aria-hidden="true"></span> Tang Nano 20K · Board results</div>
             <div class="silicon-test">
-              <p class="silicon-prompt"><span>Same prompt</span> <code>BUS:B4&gt;</code></p>
+              <p class="silicon-prompt"><span>FPGA outputs matching the integer reference</span></p>
               <dl class="silicon-replies">
-                <div><dt>First bitstream</dt><dd><code>SCAN</code></dd></div>
-                <div><dt>Second bitstream</dt><dd><code>HOLD</code></dd></div>
+                <div><dt>Diagnostic prompts</dt><dd><code>80/80</code></dd></div>
+                <div><dt>Telemetry requests</dt><dd><code>384/384</code></dd></div>
               </dl>
             </div>
-            <figcaption>The FPGA gave a different reply after loading a bitstream built from a different trained checkpoint.</figcaption>
+            <figcaption>The four-bit key/value cache halved the logical cache size while preserving diagnostic accuracy. <a href="https://github.com/JoelObinnaEze/siliconlm/releases/tag/v3.0.0">View GitHub release</a></figcaption>
           </figure>
         </div>
       </article>
