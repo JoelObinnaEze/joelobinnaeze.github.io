@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0b0d">
-  <meta name="description" content="SiliconLM compiles a trained byte-level transformer into specialized SystemVerilog and compares FPGA inference with an integer reference.">
+  <meta name="description" content="SiliconLM fits a width-64 transformer on a Tang Nano 20K with trained weights compiled into SystemVerilog and bit-exact inference verified on the FPGA.">
   <title>SiliconLM · Joel Obinna-Eze</title>
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/site.css?v=9">
+  <link rel="stylesheet" href="../../assets/site.css?v=11">
   <script defer src="../../assets/board.js?v=3"></script>
 </head>
 <body>
@@ -22,35 +22,62 @@
     <header class="case-hero">
       <a class="breadcrumb" href="../../index.html#projects">Projects</a>
       <h1>SiliconLM</h1>
-      <p class="lead">I compiled a trained byte-level transformer into model-specialized hardware and verified inference on a Tang Nano 20K.</p>
-      <p class="spec">Fixed-point inference · SystemVerilog · Physical FPGA verification</p>
+      <p class="lead">I fit a complete width-64 transformer on a Tang Nano 20K by compiling its trained weights into SystemVerilog. The FPGA runs inference with zero runtime reads of learned parameters.</p>
+      <p class="spec">Tang Nano 20K · 27 MHz · Fixed-point inference</p>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/JoelObinnaEze/siliconlm/releases/tag/v3.0.0">View GitHub release</a>
+        <a class="button" href="https://github.com/JoelObinnaEze/siliconlm/blob/v3.0.0/results/v3/README.md">Engineering results</a>
+      </div>
     </header>
-    <figure class="case-figure">
-      <div class="visual-bar"><span class="dot" aria-hidden="true"></span> Tang Nano 20K · V2 UART capture</div>
-      <video class="terminal-video" controls playsinline preload="none" width="1004" height="452" poster="../../assets/respecialization.png" src="../../assets/respecialization.mp4" aria-label="Serial terminal replay of the SiliconLM bitstream experiment"></video>
-      <figcaption>Input <code>BUS:B4&gt;</code> → <code>SCAN</code> with the first trained bitstream. The same input → <code>HOLD</code> after loading the second.</figcaption>
+    <figure class="case-figure silicon-results">
+      <div class="visual-bar"><span class="dot" aria-hidden="true"></span> Tang Nano 20K · Telemetry demo</div>
+      <div class="silicon-test">
+        <p class="silicon-prompt"><span>Sensor readings</span> <code>20, 25, 33, 38</code></p>
+        <p class="silicon-prompt"><span>UART prompt</span> <code>T:P05P08P05&gt;</code></p>
+        <p class="silicon-prompt"><span>FPGA reply</span> <strong><code>RISE</code></strong></p>
+      </div>
+      <figcaption>The host encodes the differences between readings. The FPGA generates the advisory label. <a href="https://github.com/JoelObinnaEze/siliconlm/blob/v3.0.0/results/v3/telemetry/demo.cast">View the original UART capture</a></figcaption>
     </figure>
     <div class="case-sections">
       <section id="specialization">
-        <h2>V2 model specialization</h2>
-        <p>I trained the model in PyTorch, exported its weights, and generated specialized SystemVerilog from them. Fixing coefficients during synthesis turns selected projection arithmetic into constant operations. In the complete hardwired D32 model, the resulting circuit performs inference with zero runtime reads of learned parameters. A new checkpoint requires a new bitstream because the learned coefficients are part of the implemented logic.</p>
-        <p>The two serial responses show that changing the trained checkpoint changes the behavior of the physical FPGA for the same prompt.</p>
-        <p><a class="text-link" href="https://github.com/JoelObinnaEze/siliconlm/blob/main/docs/specialization.md">Specialization design and evidence</a></p>
+        <h2>Fitting the width-64 model</h2>
+        <p>Taking the earlier design to width 64 exceeded the FPGA’s 20,736 packed LUT4 sites. I trained the model in PyTorch and used rank-8 factors for the diagnostic build’s projections. I compiled the learned coefficients into fixed arithmetic, bringing that build down to <strong>11,717 packed LUT4 sites</strong>.</p>
+        <p>Because the weights are part of the circuit, a new checkpoint needs a new bitstream. Board counters recorded zero runtime reads of learned parameters.</p>
       </section>
       <section id="verification">
         <h2>Verifying the FPGA outputs</h2>
-        <p>I used an integer software reference to check the results of the same fixed-point operations. Across nine architectures and settings, <strong>all 4,770 measured FPGA requests</strong> matched the reference. The run records also checked traffic, activation counters, and cache behavior.</p>
-        <p>Three separate SKY130 ASIC projection-kernel experiments passed DRC and LVS on the archived GDS.</p>
-        <p><a class="text-link" href="https://github.com/JoelObinnaEze/siliconlm/blob/main/results/v2/board-summary.md">V2 board measurements</a></p>
+        <p>I compared the generated bytes from the board with an integer software model. The diagnostic build matched the reference on <strong>all 80 prompts</strong> and scored 40/40 on each of the two frozen test sets.</p>
+        <p>The telemetry build matched the integer reference on <strong>all 384 board requests</strong>. Against the expected labels, it scored 191/192 on each of two synthetic trend test sets. The labels are advisory.</p>
+        <p><a class="text-link" href="https://github.com/JoelObinnaEze/siliconlm/blob/v3.0.0/results/v3/d64-factor-tuned-board.json">Diagnostic board results</a> · <a class="text-link" href="https://github.com/JoelObinnaEze/siliconlm/blob/v3.0.0/results/v3/telemetry/board.json">Telemetry board results</a></p>
+      </section>
+      <section id="inference-trade-offs">
+        <h2>Cache size and first-token latency</h2>
+        <p>Storing keys and values at four bits halved the logical cache payload and preserved diagnostic accuracy. The four-bit and eight-bit builds each used four block RAMs.</p>
+        <p>A separate systolic prefill build cut core first-token latency by <strong>4.0%</strong> on the representative diagnostic prompt. Decode cycles stayed the same.</p>
+        <p><a class="text-link" href="https://github.com/JoelObinnaEze/siliconlm/blob/v3.0.0/results/v3/README.md">Measurements and reproduction steps</a></p>
+      </section>
+      <section id="earlier-board-demo">
+        <h2>Earlier bitstream experiment</h2>
+        <p>In an earlier experiment, I compiled two trained checkpoints into separate bitstreams. The board replied <code>SCAN</code> with one bitstream and <code>HOLD</code> with the other for the same prompt. Across nine configurations in that release, all 4,770 measured FPGA requests matched the integer reference.</p>
+        <figure class="case-figure">
+          <video class="terminal-video" controls playsinline preload="none" width="1004" height="452" poster="../../assets/respecialization.png" src="../../assets/respecialization.mp4" aria-label="Serial terminal replay of the earlier SiliconLM bitstream experiment"></video>
+          <figcaption>Both bitstreams received <code>BUS:B4&gt;</code> over UART.</figcaption>
+        </figure>
+        <p><a class="text-link" href="https://github.com/JoelObinnaEze/siliconlm/blob/v2.0.0/results/v2/board-summary.md">Earlier board measurements</a></p>
       </section>
       <section id="v1-benchmark">
-        <h2>V1 FPGA throughput</h2>
+        <h2>Earlier FPGA throughput benchmark</h2>
         <p>Widening the resident datapath from 8/1 to 16/4 binary/dense lanes let the implementation process more operands each cycle. Both configurations ran at 27 MHz with 24 block RAMs.</p>
         <p>Median core throughput, including prefill, rose from <strong>113.5 to 172.2 generated tokens/s</strong>. Median end-to-end UART throughput rose from <strong>94.5 to 135.1 tokens/s</strong>.</p>
         <div class="actions">
           <a class="button" href="https://github.com/JoelObinnaEze/siliconlm">SiliconLM source</a>
-          <a class="button" href="https://github.com/JoelObinnaEze/siliconlm/blob/main/docs/benchmarks.md">V1 benchmark details</a>
+          <a class="button" href="https://github.com/JoelObinnaEze/siliconlm/blob/v3.0.0/docs/benchmarks.md">Benchmark details</a>
         </div>
+      </section>
+      <section id="asic">
+        <h2>SKY130 projection kernels</h2>
+        <p>I also tested three small projection kernels in SKY130. All three passed design rule and layout-versus-schematic checks on the archived layouts.</p>
+        <p><a class="text-link" href="https://github.com/JoelObinnaEze/siliconlm/blob/v3.0.0/docs/asic.md">SKY130 results</a></p>
       </section>
     </div>
   </main>
