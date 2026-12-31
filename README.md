@@ -16,5 +16,7 @@ Push the site to `main` of `joelobinnaeze.github.io` for the user site, or use a
 - `assets/rasterion-v2-demo.mp4` is a web encode of Joel Obinna-Eze’s hardware demo from the [Rasterion v2.0.0 release](https://github.com/JoelObinnaEze/rasterion/releases/tag/v2.0.0). `assets/rasterion-v2-poster.jpg` is a still from the same clip.
 - The homepage chip illustration (`assets/chip.webp`) and share thumbnail (`assets/portfolio-share.png`) were generated with ImageGen.
 - Joel Obinna-Eze, SiliconLM. `assets/respecialization.mp4` and the three `respecialization*.png` stills come from the [original V2 capture](https://github.com/JoelObinnaEze/siliconlm/blob/main/results/v2/respecialization.gif).
+- The [SiliconLM SKY130 layout](https://github.com/JoelObinnaEze/siliconlm/blob/v3.0.0/results/v2/asic/shared/routing.png) is the original routing view from the project archive.
+- The Rasterion waveform plots the Verilator VCD from the [asynchronous FIFO testbench](https://github.com/JoelObinnaEze/rasterion/blob/v2.0.0/sim/tb_async_fifo.sv), with waveform dumping enabled. The RTL Investigator waveform plots the archived [formal counterexample replay](https://github.com/JoelObinnaEze/rtl-detective/blob/e9f41444bc13a0b7725528b23e97840ab3345c7f/benchmark/examples/rasterion-formal-witness.vcd).
 - The LinkForge and SOAR diagrams summarize the supplied design and harness descriptions in HTML and CSS.
 - Geist by Vercel is provided under the [SIL Open Font License](assets/geist-OFL.txt).

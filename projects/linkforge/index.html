@@ -45,6 +45,11 @@
         <p>The design starts with the default equalizer preset. If the link fails a valid measurement, the firmware tries alternate presets and checks for recovery with PRBS15. It reads the bit-error counts through MMIO.</p>
         <p>An independent phase and voltage sweep is the reference for the recovery verdict. The team plans to compare an on-board INT8 preset ranker against the ordered firmware sweep and run CUDA benchmarks offline.</p>
       </section>
+      <section id="soc-interconnect">
+        <h2>Ibex bus integration</h2>
+        <p>I integrated Ibex’s native instruction and data interfaces with a shared 32 KiB RAM and a memory-mapped peripheral bus. The interfaces use request, grant, and response-valid signals. Data accesses take priority when both interfaces request the RAM. The bus honors write byte enables and returns registered read data and error responses.</p>
+        <p>The SoC regression boots bare-metal firmware on Ibex, drives the UART at the bit level, and checks capture, preset recovery, and accelerator timeout handling with a simulated receiver.</p>
+      </section>
       <section id="targets">
         <h2>Current design targets</h2>
         <dl class="metrics">

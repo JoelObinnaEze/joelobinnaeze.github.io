@@ -7,7 +7,7 @@
   <meta name="description" content="Rasterion is a tile-based SystemVerilog triangle renderer with a depth buffer, SDRAM scanout, and measured performance on a Tang Nano 20K.">
   <title>Rasterion · Joel Obinna-Eze</title>
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/site.css?v=9">
+  <link rel="stylesheet" href="../../assets/site.css?v=12">
   <script defer src="../../assets/board.js?v=3"></script>
 </head>
 <body>
@@ -55,10 +55,30 @@
         <h2>Writing only the tiles that need it</h2>
         <p>Each framebuffer tracks the tiles that held geometry the last time it was drawn. The renderer writes tiles occupied in the current frame or the previous contents of that buffer. This clears old geometry as the meshes move. A changed background triggers a full write.</p>
         <p>An asynchronous FIFO passes renderer writes to the SDRAM controller. Scanout refills its FIFO with 16-word SDRAM reads and takes priority when the buffer runs low. The presenter waits for writes to commit before switching buffers at vertical blanking.</p>
+        <figure class="case-figure" id="cdc-waveform">
+          <div class="visual-bar">Asynchronous FIFO · Verilator simulation</div>
+          <a href="../../assets/rasterion-async-fifo-waveform.png" aria-label="Open full-size asynchronous FIFO waveform"><img src="../../assets/rasterion-async-fifo-waveform.png" width="1500" height="556" loading="lazy" alt="Digital timing traces on independent clocks. Word 1000 hex is accepted at the 63 ns write edge and presented with read_valid at 85 ns, while read_ready is low."></a>
+          <figcaption>The write domain accepts <code>0x1000</code> at 63 ns. The read domain presents it at 85 ns and holds it while <code>read_ready</code> is low. <a href="../../assets/rasterion-async-fifo.vcd">Raw VCD</a> · <a href="https://github.com/JoelObinnaEze/rasterion/blob/v2.0.0/sim/tb_async_fifo.sv">Source testbench</a></figcaption>
+        </figure>
       </section>
       <section id="verification">
         <h2>Timing and verification</h2>
-        <p>Gowin’s final route used <strong>5,866 LUTs and 27 block RAMs</strong> and reported zero setup and hold violations. The SDRAM controller ran at 161.996 MHz, with rendering and SPI on the 80.998 MHz clock.</p>
+        <table class="timing-table">
+          <caption>Final Gowin route on the Tang Nano 20K · MHz</caption>
+          <thead><tr><th scope="col">Clock domain</th><th scope="col">Target</th><th scope="col">Fmax</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">SDRAM controller</th><td>161.996</td><td>165.081</td></tr>
+            <tr><th scope="row">Rendering and SPI</th><td>80.998</td><td>90.715</td></tr>
+            <tr><th scope="row">Pixel scanout</th><td>25.200</td><td>63.534</td></tr>
+          </tbody>
+        </table>
+        <p>Worst reported setup slack was <strong>+0.115 ns</strong> and hold slack was <strong>+0.074 ns</strong>, with zero violations in the reported paths. The clock-group constraints exclude CDC paths from setup analysis.</p>
+        <dl class="metrics">
+          <div><dt>Logic sites</dt><dd>43.4%<br><small>8,995 / 20,736</small></dd></div>
+          <div><dt>Fabric flip-flops</dt><dd>36.7%<br><small>5,712 / 15,552</small></dd></div>
+          <div><dt>Block RAMs</dt><dd>58.7%<br><small>27 / 46</small></dd></div>
+        </dl>
+        <p>Gowin counted 5,866 LUTs within the occupied logic sites.</p>
         <p>I checked shared edges, clipping, depth ties, and backpressure with 22 self-checking SystemVerilog testbenches, two host C tests, and a Python reference model. On the board I compared scanout CRCs against the reference, including both mesh submission orders.</p>
         <p><a class="text-link" href="https://github.com/JoelObinnaEze/rasterion/blob/v2.0.0/docs/results/v2-filtered-route.txt">Post-route timing report</a></p>
       </section>

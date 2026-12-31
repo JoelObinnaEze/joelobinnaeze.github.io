@@ -21,7 +21,10 @@ export const work = {
   siliconTradeoffs: section(silicon, 'inference-trade-offs'),
   siliconTelemetry: section(silicon, 'telemetry-demo'),
   siliconAsic: section(silicon, 'asic'),
+  siliconTiming: section(silicon, 'fpga-timing'),
   soc: section(link, 'contribution'),
+  bus: section(link, 'soc-interconnect'),
+  rasterionCdc: section(rasterion, 'cdc-waveform'),
   bench: section(link, 'bring-up'),
   firmware: section(soar, 'firmware'),
   testing: section(soar, 'validation'),
@@ -44,7 +47,7 @@ export const branches = [
         arbiter: 'Tested how a one-character change in an arbiter altered which client got memory access.',
       },
       'Clock-domain crossing': {
-        scanout: 'Used an asynchronous FIFO to move pixels from the SDRAM controller to the 25.2 MHz display clock.',
+        rasterionCdc: 'Used asynchronous FIFOs across clock domains and verified transfer ordering, stalls, and reset recovery in simulation.',
       },
       'SDRAM': {
         scanout: 'Kept the display fed with 16-word read bursts while the renderer wrote to a second framebuffer.',
@@ -55,10 +58,11 @@ export const branches = [
         arbiter: 'Reduced a failing arbitration test from 14 cycles to three while preserving the incorrect grant.',
       },
       'Timing closure': {
-        timing: 'Met the 161.996 MHz controller and 80.998 MHz render constraints with zero reported setup and hold violations.',
+        timing: 'Met the 161.996 MHz controller and 80.998 MHz render constraints. Worst reported setup and hold slack were +0.115 ns and +0.074 ns.',
+        siliconTiming: 'Closed the width-64 diagnostic build at 27 MHz with a post-route core Fmax of 55.70 MHz.',
       },
       'RISC-V integration': {
-        soc: 'I’m connecting an Ibex RV32 core to the peripherals that configure and measure a wireline link.',
+        bus: 'Integrated Ibex’s native instruction and data buses with shared RAM and registered MMIO responses.',
       },
       'Video output': {
         graphics: 'Drove a 640 × 480 monitor with RGB565 pixels from the FPGA’s SDRAM framebuffer.',
@@ -90,7 +94,7 @@ export const branches = [
         siliconTelemetry: 'Sent an encoded four-reading sensor window over UART and captured the FPGA’s RISE reply.',
       },
       'MMIO': {
-        bench: 'I’m using memory-mapped registers to configure the link and read the PRBS error count.',
+        bus: 'Mapped the capture and accelerator peripherals into the Ibex data bus and exercised them from bare-metal firmware in simulation.',
       },
       'Telemetry': {
         telemetry: 'Matched the Python codec to the board’s COBS framing and CRC-16 check.',

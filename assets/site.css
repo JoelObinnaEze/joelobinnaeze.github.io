@@ -451,6 +451,8 @@ figcaption { color: var(--muted); font: .875rem/1.5 var(--mono); }
 .case-figure video { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #08080a; }
 .case-figure .terminal-video { aspect-ratio: 1004 / 452; }
 .case-figure img { width: 100%; height: auto; }
+.case-figure > a { display: block; }
+.case-figure > a:focus-visible { outline-offset: -4px; }
 .case-figure .flow { max-width: 50rem; margin-inline: auto; }
 .case-figure.bench .flow, .case-figure.harness .flow { padding: 1.5rem; }
 .case-sections { max-width: 50rem; margin-inline: auto; }
@@ -461,6 +463,10 @@ figcaption { color: var(--muted); font: .875rem/1.5 var(--mono); }
 .case-sections ul { padding-left: 1.25rem; }
 .case-sections li + li { margin-top: .35rem; }
 .case-sections strong { color: var(--text); }
+.timing-table { width: 100%; border-collapse: collapse; margin-block: 1rem; font-variant-numeric: tabular-nums; text-align: right; }
+.timing-table caption { text-align: left; color: var(--muted); margin-bottom: .5rem; }
+.timing-table :is(th, td) { padding: .5rem; border-bottom: 1px solid var(--line); }
+.timing-table th:first-child { text-align: left; }
 .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin-block: 1.25rem; border: 1px solid var(--line); border-radius: .375rem; overflow: clip; background: var(--line); }
 .metrics > div { padding: .875rem; background: var(--surface); }
 .metrics dt { color: var(--muted); font-size: .875rem; }

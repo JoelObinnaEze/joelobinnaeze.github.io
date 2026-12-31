@@ -7,7 +7,7 @@
   <meta name="description" content="How I used RTL Investigator to trace a two-pixel shift in Rasterion, reduce a failing arbiter test, and replay a formal counterexample in Verilator.">
   <title>RTL Investigator · Joel Obinna-Eze</title>
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../assets/site.css?v=9">
+  <link rel="stylesheet" href="../../assets/site.css?v=12">
   <script defer src="../../assets/board.js?v=3"></script>
 </head>
 <body>
@@ -51,6 +51,11 @@
         <h2>A bug the directed test missed</h2>
         <p>One test patch bypassed the limit on consecutive writes when the FIFO level reached 65,535. It passed the 14-cycle test because the inputs stayed near the threshold of four.</p>
         <p>A formal check found a sequence where scanout waited too long. I replayed it in Verilator and reproduced the wrong grant in <strong>four cycles</strong>. The original arbiter passed all four formal properties under the same assumptions.</p>
+        <figure class="case-figure">
+          <div class="visual-bar">Formal counterexample replay · Verilator simulation</div>
+          <a href="../../assets/rtl-investigator-arbiter-waveform.png" aria-label="Open full-size arbiter waveform"><img src="../../assets/rtl-investigator-arbiter-waveform.png" width="1500" height="501" loading="lazy" alt="At the 35 ns rising clock edge, the FIFO level is 65,535 and scanout and the renderer both request service. Only the renderer receives ready."></a>
+          <figcaption>At the marked edge, both clients are waiting. The patched arbiter accepts the renderer write when it should serve scanout. <a href="https://github.com/JoelObinnaEze/rtl-detective/blob/e9f41444bc13a0b7725528b23e97840ab3345c7f/benchmark/examples/rasterion-formal-witness.vcd">Original VCD</a></figcaption>
+        </figure>
         <p><a class="text-link" href="https://github.com/JoelObinnaEze/rtl-detective/blob/main/docs/FORMAL.md#measured-independent-rejection">See the patch and counterexample</a></p>
       </section>
     </div>
